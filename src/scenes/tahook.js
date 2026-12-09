@@ -271,7 +271,7 @@
     pop();
     if (o.emote) emote(o.emote, x + dir * 1.6 * s, y - 5.0 * s, s * .4, o.emoteK ?? 1, o.emoteAge ?? t);
   }
-  window.owl = owl; window.squirrel = squirrel;
+  window.owl = owl; window.squirrel = squirrel; window.knitPiece = (P, col, s, o) => knit(P, col, s, o);
 
   // ---------- model sheet (vertical 1080 x 1920); labels are added afterwards by tools/sheet_labels.py ----------
   const floor = (y, x0 = 40, x1 = W - 40) => pen([[x0, y + 4], [(x0 + x1) / 2, y + 2], [x1, y + 5]], .5, mixCol(PAL.paper, INK, .35), .5);
