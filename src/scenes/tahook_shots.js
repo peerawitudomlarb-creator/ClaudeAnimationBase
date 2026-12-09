@@ -315,11 +315,11 @@
   // 7 (40–45): knock... knock; Ta-Hook's head comes up from the pot, the door jumps
   function s7(t, lt) {
     camF(1010, .85, .85);
-    const knock = lt > 1.0 && lt < 1.3 || lt > 2.0 && lt < 2.3 ? 1 : 0;
+    const knock = lt > 2.6 && lt < 2.9 || lt > 3.4 && lt < 3.7 ? 1 : 0;
     room(t, { doorShake: knock });
     if (knock) for (let i = 0; i < 3; i++) pen([[IN.door - 160 - i * 18, IN.floor - 220 + i * 30], [IN.door - 200 - i * 22, IN.floor - 230 + i * 34]], .9, INK, .2);
-    const m = owlFeel(lt, [[0, 'neutral', { lookX: -.8, lookY: .5 }], [1.1, 'surprised', { lookX: 1 }]]);
-    owl(560, IN.floor, OS, { ...m, brow: seg(lt, 1.1, 1.6), sq: (m.sq || 0) - .05, lookX: lt > 1.1 ? 1 : -.8 });
+    const m = owlFeel(lt, [[0, 'neutral', { lookX: -.8, lookY: .5 }], [2.7, 'surprised', { lookX: 1 }]]);
+    owl(560, IN.floor, OS, { ...m, brow: seg(lt, 2.7, 3.2), sq: (m.sq || 0) - .05, lookX: lt > 2.7 ? 1 : -.8 });
     camEnd();
   }
   // 8 (45–53): the door opens on the cold: Jiw hugs himself and shivers in the spill of light, ears flat
@@ -510,5 +510,6 @@
   }
 
   window.TAHOOK_SHOTS = [[0, s1], [8, s2], [14, s3], [21, s4], [27, s5], [35, s6], [40, s7], [45, s8], [53, s9], [58, s10], [66, s11], [73, s12], [80, s13], [92, s14], [98, s15], [104, s16], [108, s17], [118, s18], [128, s19], [135, s20], [145, s21], [155, s22], [165, s23]];
-  shots(window.TAHOOK_SHOTS);
+  // every frame first sets who is talking (tahook_dialogue.js), so the mouths flap with the lines
+  shots(window.TAHOOK_SHOTS.map(([t0, f]) => [t0, (t, lt, d) => { if (typeof setTalk === 'function') setTalk(t); return f(t, lt, d); }]));
 })();
