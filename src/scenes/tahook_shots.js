@@ -315,11 +315,11 @@
   // 7 (40–45): knock... knock; Ta-Hook's head comes up from the pot, the door jumps
   function s7(t, lt) {
     camF(1010, .85, .85);
-    const knock = lt > 2.6 && lt < 2.9 || lt > 3.4 && lt < 3.7 ? 1 : 0;
+    const knock = lt > 2.46 && lt < 2.74 || lt > 3.10 && lt < 3.38 ? 1 : 0;
     room(t, { doorShake: knock });
     if (knock) for (let i = 0; i < 3; i++) pen([[IN.door - 160 - i * 18, IN.floor - 220 + i * 30], [IN.door - 200 - i * 22, IN.floor - 230 + i * 34]], .9, INK, .2);
-    const m = owlFeel(lt, [[0, 'neutral', { lookX: -.8, lookY: .5 }], [2.7, 'surprised', { lookX: 1 }]]);
-    owl(560, IN.floor, OS, { ...m, brow: seg(lt, 2.7, 3.2), sq: (m.sq || 0) - .05, lookX: lt > 2.7 ? 1 : -.8 });
+    const m = owlFeel(lt, [[0, 'neutral', { lookX: -.8, lookY: .5 }], [2.5, 'surprised', { lookX: 1 }]]);
+    owl(560, IN.floor, OS, { ...m, brow: seg(lt, 2.5, 3.0), sq: (m.sq || 0) - .05, lookX: lt > 2.5 ? 1 : -.8 });
     camEnd();
   }
   // 8 (45–53): the door opens on the cold: Jiw hugs himself and shivers in the spill of light, ears flat

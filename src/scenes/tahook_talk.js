@@ -1,2 +1,2 @@
-// tahook_talk.js: written by the mixer from the real voice clips ([who, start, end] in video seconds). null = use TALK_DEFAULT.
-const TALK_SPANS = null;
+// Written by tools/tahook_mix.mjs from the real voice clips: [who, start, end] per spoken line. null = use the script slots.
+const TALK_SPANS = [["owl",54.05,56.01],["owl",66.3,67.65],["squirrel",73.4,77.91],["squirrel",80.3,82.88],["squirrel",84.3,86.59],["squirrel",88.3,91.84],["owl",98.3,104.51],["squirrel",104.9,107.09],["owl",108.4,111.89],["owl",113.2,115.57],["owl",118.4,123.32],["owl",128.3,131.27]];
