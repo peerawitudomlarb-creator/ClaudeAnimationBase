@@ -56,11 +56,11 @@
     if (!Cm || Cm < .9) for (let i = 0; i < 3; i++) { const ph = frac(t * .9 + i / 3); if (curl > .3) wc(ellPts(w * (.9 + .4 * ph), -h * (.7 - .4 * ph) - .3 * s * Math.sin(ph * Math.PI), .08 * s * (1 - ph * .5), .08 * s * (1 - ph * .5), 8), SEA.foam, { base: .1, sw: sw * .3, d: 0 }); }
     // the face
     boilSeed(key + ' face');
-    const fy = -h * (Cm > .5 ? .45 : .5), eu = .27 * s, fx = -w * .08;
+    const fy = -h * lerp(.5, .64, Cm), eu = .27 * s * (1 - .28 * Cm), fx = -w * .08;
     if (o.blush > .02) for (const sd of [-1, 1]) soft(ellPts(fx + sd * .85 * s, fy + .42 * s, .28 * s, .14 * s, 10), PAL.rose, 170 * clamp(o.blush));
     for (const sd of [-1, 1]) { push(); translate(fx + sd * .5 * s, fy); eye(o.eyes || 'dot', sd, eu, o, sw); pop(); }
     if (o.tear) for (let j = 0; j < 2; j++) { const ph = frac(t * 1.2 + j * .5); wc(ellPts(fx + .62 * s, fy + (.35 + ph * .9) * s, .08 * s, .12 * s, 8), SEA.foam, { base: .1, sw: sw * .3, d: 0 }); }
-    push(); translate(fx, fy + .45 * s + 4.35 * eu); mouth(eu, o.mouth || 'smile', sw); pop();
+    push(); translate(fx, fy + .45 * s * (1 - .45 * Cm) + 4.35 * eu); mouth(eu, o.mouth || 'smile', sw); pop();
     pop();
     if (o.emote) emote(o.emote, x + w * .5, y - h - .6 * s, s * .32, o.emoteK ?? 1, o.emoteAge ?? t);
   }
