@@ -6,18 +6,29 @@
 //   littleStar(key, x, y, s, o)    the fallen star. (x, y) = its centre.
 // Model sheets: studio_somo.html?loop=somoSheet | thanSheet | starSheet
 (() => {
-  const INK = PAL.ink, GOLD = '#FFD36A';
+  const INK = PAL.ink, GOLD = '#FFD36A', INKB = '#3A2C2A';   // INKB: a warm sepia-black, like a dip pen
+  // the look: a loose watercolour storybook. A thin, wobbly dip-pen line; saturated pigment that pools at the edges,
+  // leaves white gaps and sits a little off the line (as if coloured after inking); near-white paper.
+  if (!window.__sketchBrush) {
+    window.__sketchBrush = true; const _db = window.defineBrushes;
+    window.defineBrushes = function () { _db(); brush.add('sketch', { type: 'default', weight: 1.9, scatter: .3, sharpness: .7, grain: 28, opacity: 225, spacing: .2, pressure: [1.35, .45], rotate: 'natural', noise: .4 }); };
+  }
   const soft = (pts, c, op = 120, o = {}) => paint(pts, { fill: c, fillOp: op, bleed: .3, tex: .4, border: .5, ink: null, ...o });
   const flat = (pts, c, o = {}) => paint(pts, { wash: mixCol(c, PAL.paper, .25), ink: INK, sw: .4, br: 'inkfine', ...o });
-  const pen = (pts, sw = .45, col = INK, curv = .5) => inkLine(pts, sw, col, 'inkfine', curv);
+  const pen = (pts, sw = .45, col = INKB, curv = .5) => inkLine(pts, sw, col === INK ? INKB : col, 'sketch', curv);
 
   const CAT = {
     somo: { body: '#F2A04E', shade: '#D97F35', belly: '#FCE6C6', stripe: '#C8692A', ear: '#F4AFA6', nose: '#E58C8C', feat: INK,
-            eyes: 'dot', eyeK: 1, fat: 1.32, bodyH: 1.12, headW: 1.12, sideRx: 1.62, sideRy: 1.02, leg: .5, washMix: .25 },
+            eyes: 'dot', eyeK: .8, fat: 1.32, bodyH: 1.12, headW: 1.12, sideRx: 1.62, sideRy: 1.02, leg: .5, washMix: .25 },
     than: { body: '#2E2A38', shade: '#1F1C27', belly: null, stripe: null, ear: '#6E5468', nose: '#8C6479', feat: '#EFE4CC',
-            eyes: 'amber', eyeCol: '#F2B23A', eyeK: 1.18, fat: .86, bodyH: 1.34, headW: .96, sideRx: 1.6, sideRy: .74, leg: .78, washMix: 0 },
+            eyes: 'amber', eyeCol: '#F2B23A', eyeK: .88, under: true, fat: .86, bodyH: 1.34, headW: .96, sideRx: 1.6, sideRy: .74, leg: .78, washMix: 0 },
   };
-  const catP = (pts, c, C, sw, o = {}) => paint(pts, { wash: mixCol(c, PAL.paper, C.washMix), fill: mixCol(c, INK, .2), fillOp: 50, bleed: .1, tex: .4, border: .5, ink: INK, sw: sw * .5, br: 'inkfine', ...o });
+  const catP = (pts, c, C, sw, o = {}) => {
+    const d = sw * 3.5;
+    paint(pts, { wash: mixCol(c, '#FDFCF8', C.under ? .12 : .5), washOp: 255, ink: null, curv: o.curv });   // a pale base: hides the lines behind
+    paint(pts.map(([x, y]) => [x + d, y + d * .6]), { fill: c, fillOp: 200, bleed: .22, tex: .7, border: .95, ink: null, curv: o.curv });
+    paint(pts, { ink: INKB, sw: sw * .45, br: 'sketch', curv: o.curv });
+  };
 
   // ---------- faces ----------
   const BASE = new Set(['normal', 'look', 'dot', 'amber']);
@@ -29,12 +40,11 @@
     if (blink) return line([[-.85, .15], [0, .5], [.85, .15]]);
     const base = (k = 1) => {
       if (C.eyes === 'amber') {
-        paint(ellPts(0, 0, .95 * u * k, 1.05 * u * k, 16), { wash: C.eyeCol, fill: '#FFE7A0', fillOp: 60, ink: INK, sw: sw * .45, br: 'inkfine' });
+        paint(ellPts(0, 0, .95 * u * k, 1.05 * u * k, 14, u * .05), { wash: C.eyeCol, fill: '#C98A1E', fillOp: 120, bleed: .15, tex: .6, border: .9, ink: INKB, sw: sw * .4, br: 'sketch' });
         paint(ellPts(lx * .7, ly * .7, .26 * u * k, .78 * u * k, 10), { wash: '#141019', ink: null });
         paint(ellPts(lx * .7 - .32 * u * k, ly * .7 - .42 * u * k, .17 * u * k, .2 * u * k, 8), { wash: '#FFF8E6', ink: null });
       } else {
-        paint(ellPts(lx * .5, ly * .5, .5 * u * k, .62 * u * k, 12), { wash: INK, ink: null });
-        paint(ellPts(lx * .5 - .17 * u * k, ly * .5 - .24 * u * k, .14 * u * k, .16 * u * k, 8), { wash: PAL.cream, ink: null });
+        paint(ellPts(lx * .5, ly * .5, .42 * u * k, .5 * u * k, 10, u * .04), { wash: INKB, ink: null });
       }
     };
     switch (kind) {
@@ -50,7 +60,7 @@
         base(.95);
         const R = C.eyes === 'amber' ? 1.1 : .75;
         const k = kind === 'determined' || kind === 'angry', yl = lid + (k ? (sd > 0 ? .2 : -.1) : 0), yr = lid + (k ? (sd > 0 ? -.1 : .2) : 0);
-        paint([[-R * u, -1.4 * u], [R * u, -1.4 * u], [R * u, yr * u], [-R * u, yl * u]], { wash: mixCol(C.body, PAL.paper, C.washMix), ink: null });
+        paint([[-R * u, -1.4 * u], [R * u, -1.4 * u], [R * u, yr * u], [-R * u, yl * u]], { wash: mixCol(C.body, '#FDFCF8', C.under ? .12 : .5), ink: null });
         line([[-R, yl], [R, yr]], 1.1, 0);
         pop(); break;
       }
@@ -97,7 +107,7 @@
     flat([[-1.15 * s, 0], [-1.6 * s, -.45 * s], [-1.55 * s, .45 * s]], '#8FA8BF', { sw: .4 });
     paint(ellPts(0, 0, 1.2 * s, .45 * s, 16), { wash: '#B9CAD8', fill: '#7D97B0', fillOp: 60, ink: INK, sw: .45, br: 'inkfine' });
     pen([[-.5 * s, -.35 * s], [-.4 * s, 0], [-.5 * s, .35 * s]], .35, INK, .5);
-    paint(ellPts(.75 * s, -.08 * s, .1 * s, .1 * s, 8), { wash: INK, ink: null });
+    paint(ellPts(.75 * s, -.08 * s, .1 * s, .1 * s, 8), { wash: INKB, ink: null });
     pop();
   }
 
@@ -120,7 +130,7 @@
     // body
     boilSeed(key + ' body');
     catP(ellPts(0, -bh * s, 1.2 * s * F, bh * s, 22), C.body, C, sw);
-    if (C.belly) paint(ellPts(0, -.92 * bh * s, .62 * s * F, .78 * bh * s, 16), { wash: C.belly, washOp: 210, ink: null });
+    if (C.belly) paint(ellPts(0, -.92 * bh * s, .62 * s * F, .78 * bh * s, 16), { fill: C.belly, fillOp: 200, bleed: .2, tex: .6, border: .8, ink: null });
     if (C.stripe) for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) {
       const yy = -(1.35 + i * .45) * s, xx = sd * 1.05 * s * F;
       pen([[xx, yy], [xx - sd * .35 * s, yy + .08 * s], [xx - sd * .55 * s, yy + .22 * s]], sw * .9, C.stripe, .5);
@@ -137,11 +147,11 @@
     for (const sd of [-1, 1]) {
       const d = droop, tip = [sd * (.9 + .55 * d) * HW * s, hy - (1.38 - .65 * d) * s], b0 = [sd * 1.08 * HW * s, hy - .3 * s], b1 = [sd * .28 * s, hy - .86 * s];
       catP([b0, tip, b1], C.body, C, sw, { curv: .15 });
-      paint([lerpP(b0, tip, .35), [tip[0] - sd * .08 * s, tip[1] + .25 * s], lerpP(b1, tip, .35)], { wash: C.ear, washOp: 200, ink: null });
+      paint([lerpP(b0, tip, .35), [tip[0] - sd * .08 * s, tip[1] + .25 * s], lerpP(b1, tip, .35)], { fill: C.ear, fillOp: 200, bleed: .2, tex: .6, border: .8, ink: null });
     }
     boilSeed(key + ' head');
     catP(ellPts(0, hy, 1.18 * HW * s, .98 * s, 22), C.body, C, sw);
-    if (C.belly) paint(ellPts(0, hy + .45 * s, .55 * s, .36 * s, 14), { wash: C.belly, washOp: 190, ink: null });   // muzzle
+    if (C.belly) paint(ellPts(0, hy + .45 * s, .55 * s, .36 * s, 14), { fill: C.belly, fillOp: 200, bleed: .2, tex: .6, border: .8, ink: null });   // muzzle
     if (C.stripe) for (const k of [-1, 0, 1]) pen([[k * .28 * s, hy - .92 * s], [k * .22 * s, hy - .6 * s]], sw * .9, C.stripe, 0);
     boilSeed(key + ' face');
     const eu = .3 * s * C.eyeK, ey = hy - .05 * s - .12 * lu * s, mo = { ...o, lookY: o.lookY ?? (lu ? -1 : 0) };
@@ -204,7 +214,7 @@
     if (C.stripe) { const q = through(tl, 4); for (const i of [4, 8]) pen([[q[i][0] - .14 * s, q[i][1] - .1 * s], [q[i][0] + .14 * s, q[i][1] + .1 * s]], sw * .9, C.stripe, 0); }
     boilSeed(key + ' body');
     catP(ellPts(0, cy, rx, ry, 22, 0, lp * -.08), C.body, C, sw);
-    if (C.belly) paint(ellPts(.15 * s, cy + ry * .45, rx * .62, ry * .38, 14), { wash: C.belly, washOp: 200, ink: null });
+    if (C.belly) paint(ellPts(.15 * s, cy + ry * .45, rx * .62, ry * .38, 14), { fill: C.belly, fillOp: 200, bleed: .2, tex: .6, border: .8, ink: null });
     if (C.stripe) for (let i = 0; i < 3; i++) { const xx = (-.55 + i * .45) * rx; pen([[xx, cy - ry * .95], [xx + .08 * s, cy - ry * .5], [xx - .02 * s, cy - ry * .2]], sw * .9, C.stripe, .5); }
     boilSeed(key + ' nearlegs'); legs.filter(l => l[2]).forEach(leg);
     // head, 3/4 toward the viewer
@@ -215,11 +225,11 @@
     for (const [bx0, bx1, tx, near] of [[-.95, -.25, -.7, false], [-.05, .7, .45, true]]) {
       const b0 = [bx0 * HW * s, -.45 * s], b1 = [bx1 * HW * s, -.82 * s], tip = [(tx - .45 * d) * HW * s, -(1.35 - .6 * d) * s];
       catP([b0, tip, b1], near ? C.body : shade, C, sw, { curv: .15 });
-      if (near) paint([[lerp(b0[0], tip[0], .35), lerp(b0[1], tip[1], .35)], [tip[0], tip[1] + .25 * s], [lerp(b1[0], tip[0], .35), lerp(b1[1], tip[1], .35)]], { wash: C.ear, washOp: 200, ink: null });
+      if (near) paint([[lerp(b0[0], tip[0], .35), lerp(b0[1], tip[1], .35)], [tip[0], tip[1] + .25 * s], [lerp(b1[0], tip[0], .35), lerp(b1[1], tip[1], .35)]], { fill: C.ear, fillOp: 200, bleed: .2, tex: .6, border: .8, ink: null });
     }
     boilSeed(key + ' head');
     catP(ellPts(0, 0, 1.08 * HW * s, .92 * s, 22), C.body, C, sw);
-    if (C.belly) paint(ellPts(.55 * s, .42 * s, .48 * s, .32 * s, 14), { wash: C.belly, washOp: 190, ink: null });
+    if (C.belly) paint(ellPts(.55 * s, .42 * s, .48 * s, .32 * s, 14), { fill: C.belly, fillOp: 200, bleed: .2, tex: .6, border: .8, ink: null });
     if (C.stripe) for (const k of [-1, 0, 1]) pen([[(-.1 + k * .25) * s, -.88 * s], [(-.05 + k * .2) * s, -.58 * s]], sw * .9, C.stripe, 0);
     boilSeed(key + ' face');
     const eu = .27 * s * C.eyeK, mo = { ...o, lookX: o.lookX ?? .6, lookY: o.lookY ?? (lu ? -1 : 0) };
@@ -253,7 +263,7 @@
       catP([b0, tip, b1], C.body, C, sw, { curv: .15 });
     }
     catP(ellPts(hx, hy, .95 * s, .78 * s, 20, 0, .12), C.body, C, sw);
-    if (C.belly) paint(ellPts(hx + .2 * s, hy + .35 * s, .42 * s, .26 * s, 12), { wash: C.belly, washOp: 190, ink: null });
+    if (C.belly) paint(ellPts(hx + .2 * s, hy + .35 * s, .42 * s, .26 * s, 12), { fill: C.belly, fillOp: 200, bleed: .2, tex: .6, border: .8, ink: null });
     boilSeed(key + ' face');
     for (const ex of [-.3, .38]) { push(); translate(hx + ex * s, hy - .02 * s); catEye('closed', 1, .24 * s, C, o, sw); pop(); }
     push(); translate(hx + .08 * s, hy + .28 * s); catMouth('cat', .2 * s, C, sw); pop();
@@ -276,7 +286,9 @@
     push(); translate(x, y); rotate(o.rot ?? Math.sin(t * 1.4) * .07); scale(1 + sq * .5, 1 - sq);
     boilSeed(key + ' body');
     const shiver = o.cry ? Math.sin(t * 40) * .02 * s : 0;
-    paint(starPts(shiver, 0, 1.3 * s, .56, 5), { wash: mixCol('#FFE07A', '#C9C3B5', 1 - L), fill: '#FFF6C8', fillOp: 90 * L, bleed: .15, ink: INK, sw: sw * .5, br: 'inkfine', curv: .45 });
+    paint(starPts(shiver, 0, 1.3 * s, .5, 5), { wash: mixCol(mixCol('#F7D23E', '#B8B2A6', 1 - L), '#FDFCF8', .5), ink: null, curv: .2 });
+    paint(starPts(shiver + sw * 3, sw * 2, 1.3 * s, .5, 5), { fill: mixCol('#F7D23E', '#B8B2A6', 1 - L), fillOp: 200, bleed: .2, tex: .7, border: .95, ink: null, curv: .2 });
+    paint(starPts(shiver, 0, 1.3 * s, .5, 5), { ink: INKB, sw: sw * .45, br: 'sketch', curv: .2 });
     pop();
     if (L > .05) glow(x, y + .1 * s, s * 1.2, '#FFF6CC', .6 * L);
     push(); translate(x, y); rotate(o.rot ?? Math.sin(t * 1.4) * .07);
@@ -298,7 +310,7 @@
   // ---------- model sheets ----------
   const TH = (txt, x, y, size = 24, o = {}) => letter(txt, x, y, size, PAL.ink, { ink: false, alpha: .82, screen: true, font: `${size}px Itim, sans-serif`, ...o });
   const floorLine = (y, x0 = 60, x1 = W - 60) => pen([[x0, y + 4], [(x0 + x1) / 2, y + 2], [x1, y + 5]], .4, mixCol(PAL.paper, INK, .4), .5);
-  const sheetBg = () => { boilSeed('sheetbg'); soft(rectPts(-40, -40, W + 80, H + 80), '#EDE6D6', 60); };
+  const sheetBg = () => { boilSeed('sheetbg'); paint(rectPts(-40, -40, W + 80, H + 80), { wash: '#FDFCF8', washOp: 240, ink: null }); };
   const emo = (name, t, over = {}) => { const m = feel(name, t, over); return { eyes: m.eyes, mouth: m.mouth, blush: m.blush, dy: m.dy, sq: m.sq, rot: (m.rot || 0) * .5, lookX: m.lookX, lookY: m.lookY, seed: over.seed, ...over }; };
   const swatches = (C, x, y, names) => names.forEach(([k, n], i) => {
     boilSeed('sw' + k + i);
