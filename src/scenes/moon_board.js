@@ -183,6 +183,7 @@
 
   // ---------- shots (times follow src/scenes/moon_dialogue.js) ----------
   const S = [];
+  const AT = id => DIALOGUE.find(d => d.id === id).at, REL = (a, b) => AT(b) - AT(a) + .5;   // REL: when line b starts, in shot-local time of a shot opening on line a
   const shot = (t0, f, o = {}) => S.push([t0, f, o]);
 
   // 1 a bright day, the sea that never sits still (title)
@@ -194,16 +195,16 @@
     front('f1', 1390, DAYSEA);
   }, { push: .06, dipCol: '#FBF7EE' });
   // 2 Khram up close, laughing: "ฮ่าๆ! วันนี้ลมดีจัง!"
-  shot(8, (t, lt) => {
+  shot(AT('02') - .5, (t, lt) => {
     sky(DAY, -40, 900); gulls('g2', 4, 120, 260, t);
     sea('s2', 820, DAYSEA, { depth: 200 });
-    const E = lt > 6.3 ? { eyes: 'squeeze', mouth: 'laugh' } : { eyes: 'happy', mouth: 'open' };
+    const E = lt > REL('02', '03') ? { eyes: 'squeeze', mouth: 'laugh' } : { eyes: 'happy', mouth: 'open' };
     seaChar('k2', 520, 1600, 190, { t, ...E, blush: .4 });
     spray('sp2', 860, 1000, 260, t, 10); spray('sp2b', 200, 1120, 200, t + .4, 6);
     front('f2', 1590, DAYSEA);
   }, { push: .05, dip: false });
   // 3 the whole coast hears him: a wave crashes on the beach, palms and a village
-  shot(18, (t, lt) => {
+  shot(AT('04') - .5, (t, lt) => {
     sky(DAY, -40, 1100); sun(200, 240, 55);
     house('h3a', 830, 1060, 90, {}); palm('p3a', 980, 1120, 80, { lean: -.4 });
     ground('b3', hill(1100, 20), SAND);
@@ -214,21 +215,21 @@
     palm('p3b', 60, 1300, 120, { lean: .5 + .04 * Math.sin(t * 1.3) });
   }, { dipCol: '#FBF7EE' });
   // 4 dusk: the sea goes quiet, the moon is about to rise
-  shot(24, (t, lt) => {
+  shot(AT('05') - .5, (t, lt) => {
     sky(DUSK, -40, 1150);
-    const k = ease(seg(lt, 4.8, 9)); glow(540, 1150, 300 * k + 40, '#FFF1C2', .5 * k);
+    const k = ease(seg(lt, REL('05', '06') - .2, REL('05', '06') + 4)); glow(540, 1150, 300 * k + 40, '#FFF1C2', .5 * k);
     sea('s4', 1100, DUSKSEA, { depth: 800, waves: 5, drift: 6 });
-    seaChar('k4', 540, 1700, 120, { t, eyes: lt > 5 ? 'shine' : 'normal', mouth: lt > 5 ? 'o' : 'smile', calm: .45, lookY: -1, blush: .3 * k });
+    seaChar('k4', 540, 1700, 120, { t, eyes: lt > REL('05', '06') ? 'shine' : 'normal', mouth: lt > REL('05', '06') ? 'o' : 'smile', calm: .45, lookY: -1, blush: .3 * k });
     front('f4', 1690, DUSKSEA, { waves: 4, drift: 6 });
   }, { panY: -60, dipCol: '#C9C2D6' });
   // 5 Nuan, alone in the whole sky
-  shot(33, (t, lt) => {
+  shot(AT('07') - .5, (t, lt) => {
     sky(NIGHT, -40, H + 40); starField('st5', 18, 60, 1700, { r: 7, seed: 3 });
     const rise = ease(seg(lt, 0, 5));
     moonChar('m5', 540, lerp(1150, 820, rise), 230, { t, eyes: 'lash', mouth: 'flat', light: .9 });
   }, { panY: -80, dipCol: '#141830' });
   // 6 she lights trees, hills and rooftops, and nothing shines back
-  shot(41, (t, lt) => {
+  shot(AT('08') - .5, (t, lt) => {
     sky(NIGHT, -40, 1200); starField('st6', 22, 60, 900, { r: 7, seed: 5 });
     moonChar('m6', 760, 330, 120, { t, eyes: lt > 3.5 ? 'down' : 'lash', mouth: 'flat', light: .85 });
     ground('hl6', hill(1150, 160, -40, W + 40, .3), '#3A4A6E');
@@ -238,7 +239,7 @@
     veil('#141A36', 30);
   }, { dipCol: '#141830' });
   // 7 Khram looks up: "เธอสวยจัง... อยากแตะเธอสักครั้งก็ยังดี"
-  shot(49, (t, lt) => {
+  shot(AT('09') - .5, (t, lt) => {
     sky(NIGHT, -40, 1100); starField('st7', 20, 60, 800, { r: 7, seed: 7 });
     moonChar('m7', 760, 280, 95, { t, eyes: 'lash', mouth: 'flat' });
     sea('s7', 1000, NIGHTSEA, { depth: 900, waves: 5, drift: 6 });
@@ -247,7 +248,7 @@
     front('f7', 1740, NIGHTSEA, { waves: 4 });
   }, { push: .05, dipCol: '#141830' });
   // 8 he lifts his waves, higher and higher, over the sand
-  shot(54.5, (t, lt) => {
+  shot(AT('10') - .5, (t, lt) => {
     sky(NIGHT, -40, 1400); starField('st8', 16, 60, 600, { r: 7, seed: 9 });
     moonChar('m8', 820, 230, 80, { t, eyes: 'down', mouth: 'o' });
     const up = ease(seg(lt, 0, 5));
@@ -257,7 +258,7 @@
     front('f8', 1610, NIGHTSEA);
   }, { panY: -120, dip: false });
   // 9 people on the shore call it high tide; nobody knows the sea is on tiptoe
-  shot(61, (t, lt) => {
+  shot(AT('11') - .5, (t, lt) => {
     sky(NIGHT, -40, 1000); starField('st9', 18, 60, 700, { r: 7, seed: 11 }); moonChar('m9', 200, 250, 70, { t, eyes: 'lash', mouth: 'smile' });
     sea('s9', 950, NIGHTSEA, { depth: 500, waves: 5 });
     seaChar('k9', 600, 1300, 85, { t, eyes: 'shine', mouth: 'cat', reach: .8 + .1 * Math.sin(t * 2), blush: .7, lookY: -1, night: 1 });
@@ -268,12 +269,12 @@
     veil('#141A36', 35);
   }, { dipCol: '#141830' });
   // 10 the little stars giggle all over the sky
-  shot(69.5, (t, lt) => {
+  shot(AT('12') - .5, (t, lt) => {
     sky(NIGHT, -40, H + 40); starField('st10', 30, 60, 1800, { r: 5, seed: 13, glow: false });
     [[220, 360, 60], [700, 260, 48], [860, 640, 56], [320, 820, 44], [600, 1020, 64], [180, 1240, 40], [880, 1380, 50], [460, 1560, 46]].forEach(([x, y, s], i) => { glow(x, y, s * 3, '#FFE9A0', .35); giggleStar('gs10' + i, x, y, s, { t, seed: i * 1.7 }); });
   }, { dipCol: '#141830' });
   // 11 Khram doesn't give up: bigger and harder every night
-  shot(75, (t, lt) => {
+  shot(AT('13') - .5, (t, lt) => {
     sky(NIGHT, -40, 1000); starField('st11', 16, 60, 700, { r: 7, seed: 17 });
     moonChar('m11', 760, 260, 85, { t, eyes: 'down', mouth: 'flat' });
     sea('s11', 1000, NIGHTSEA, { depth: 800, waves: 8, drift: 30 });
@@ -282,7 +283,7 @@
     front('f11', 1610, NIGHTSEA, { drift: 30 });
   }, { dipCol: '#141830' });
   // 12 the harder he tries, the more her reflection shatters into a thousand pieces
-  shot(82, (t, lt) => {
+  shot(AT('14') - .5, (t, lt) => {
     sky(NIGHT, -40, 520); moonChar('m12', 540, 260, 110, { t, eyes: 'down', mouth: 'flat', light: .8 });
     flatW([[-40, 500], [W + 40, 500], [W + 40, H + 40], [-40, H + 40]], NIGHTSEA);
     sea('s12', 500, NIGHTSEA, { depth: 1400, waves: 14, drift: 30 });
@@ -290,23 +291,23 @@
     reflection('r12', 540, 1150, 330, { t, broken: .4 + .6 * ease(seg(lt, 0, 5)) });
   }, { dipCol: '#141830', push: .05 });
   // 13 Nuan sighs: "ทุกครั้งที่ฉันมองลงไป..." / "ไม่เคยมีใครเห็นฉันทั้งดวงเลย"
-  shot(90, (t, lt) => {
+  shot(AT('15') - .5, (t, lt) => {
     sky(NIGHT, -40, H + 40); starField('st13', 14, 60, 1800, { r: 6, seed: 19 });
-    const low = lt > 6.5;
+    const low = lt > REL('15', '16');
     moonChar('m13', 540, 900, 330, { t, eyes: low ? 'lash' : 'down', mouth: low ? 'frown' : 'o', light: low ? .6 : .75 });
   }, { dipCol: '#141830', push: .06 });
   // 14 the wind carries her words down; Khram hears, and understands
-  shot(102, (t, lt) => {
+  shot(AT('17') - .5, (t, lt) => {
     sky(NIGHT, -40, 1000); starField('st14', 16, 60, 700, { r: 7, seed: 23 });
     moonChar('m14', 820, 230, 75, { t, eyes: 'lash', mouth: 'flat', light: .7 });
     words('w14', 760, 320, 480, 1250, seg(lt, 0, 4));
     sea('s14', 1000, NIGHTSEA, { depth: 800, waves: 4, drift: 6 });
-    const und = lt > 7;
-    seaChar('k14', 500, 1700, 150, { t, eyes: und ? 'closed' : 'sad', mouth: und ? 'flat' : 'frown', tear: !und || lt < 11, night: 1, calm: .2 * seg(lt, 7, 13) });
+    const und = lt > REL('17', '18');
+    seaChar('k14', 500, 1700, 150, { t, eyes: und ? 'closed' : 'sad', mouth: und ? 'flat' : 'frown', tear: !und || lt < REL('17', '18') + 3, night: 1, calm: .2 * seg(lt, REL('17', '18'), REL('17', '18') + 6) });
     front('f14', 1690, NIGHTSEA, { waves: 4, drift: 6 });
   }, { dipCol: '#141830' });
   // 15 the next night he does what he has never done: he stays still. A mirror; a little fish swims slowly
-  shot(116, (t, lt) => {
+  shot(AT('19') - .5, (t, lt) => {
     sky(NIGHT, -40, 820); starField('st15', 20, 60, 700, { r: 7, seed: 29 });
     moonChar('m15', 540, 330, 90, { t, eyes: 'lash', mouth: 'flat' });
     const c = ease(seg(lt, 1, 6));
@@ -318,19 +319,19 @@
     fishy('fi15b', 900 - lt * 18, 1800, 24, false);
   }, { dipCol: '#141830' });
   // 16 Nuan looks down and, for the first time, sees herself whole
-  shot(129.5, (t, lt) => {
+  shot(AT('21') - .5, (t, lt) => {
     sky(NIGHT, -40, 960); starField('st16', 18, 60, 900, { r: 7, seed: 31 });
     moonChar('m16', 540, 470, 210, { t, eyes: lt > 2.5 ? 'dot' : 'down', lookY: 1, mouth: lt > 2.5 ? 'o' : 'flat', light: lerp(.8, 1, seg(lt, 2, 5)) });
     mirror('mi16', 960);
     reflection('r16', 540, 1450, 210, { t, broken: 0 });
   }, { dipCol: '#141830' });
   // 17 "นี่ฉันหรือ... ฉันไม่เคยรู้เลยว่าตัวเองเป็นแบบนี้"
-  shot(135.5, (t, lt) => {
+  shot(AT('22') - .5, (t, lt) => {
     sky(NIGHT, -40, H + 40); starField('st17', 12, 60, 1800, { r: 6, seed: 37 });
     moonChar('m17', 540, 900, 340, { t, eyes: 'teary', mouth: 'wobble', blush: .7, tear: true });
   }, { dipCol: '#141830', push: .05 });
   // 18 Khram, gently: "เธอเป็นแบบนี้มาตลอด..." holding her whole reflection
-  shot(140, (t, lt) => {
+  shot(AT('23') - .5, (t, lt) => {
     sky(NIGHT, -40, 760); starField('st18', 14, 60, 600, { r: 6, seed: 41 });
     moonChar('m18', 820, 250, 70, { t, eyes: 'happy', mouth: 'smile', blush: .7 });
     mirror('mi18', 760);
@@ -339,7 +340,7 @@
     reflection('r18', 540, 1700, 130, { t, broken: 0 });
   }, { dipCol: '#141830' });
   // 19 the moon bridge; a fishing boat glides across it
-  shot(146.5, (t, lt) => {
+  shot(AT('24') - .5, (t, lt) => {
     sky(NIGHT, -40, 820); starField('st19', 20, 60, 700, { r: 7, seed: 43 });
     moonChar('m19', 540, 350, 120, { t, eyes: 'lash', mouth: 'smile', blush: .4 });
     mirror('mi19', 800);
@@ -348,7 +349,7 @@
     veil('#141A36', 20);
   }, { dipCol: '#141830' });
   // 20 every full moon: the calmest sea, the brightest moon
-  shot(158.5, (t, lt) => {
+  shot(AT('26') - .5, (t, lt) => {
     sky(NIGHT, -40, 1000); starField('st20', 26, 60, 900, { r: 7, seed: 47 });
     moonChar('m20', 540, 480, 200, { t, eyes: 'happy', mouth: 'open', blush: .5, light: 1 });
     mirror('mi20', 1000);
@@ -356,7 +357,7 @@
     seaChar('k20', 540, 1880, 110, { t, eyes: 'closed', mouth: 'smile', calm: 1, blush: .5, night: 1 });
   }, { dipCol: '#141830' });
   // 21 the tides: Nuan quietly pulls the sea toward her too
-  shot(164.5, (t, lt) => {
+  shot(AT('27') - .5, (t, lt) => {
     sky(NIGHT, -40, 1000); starField('st21', 20, 60, 800, { r: 7, seed: 53 });
     moonChar('m21', 720, 320, 130, { t, eyes: 'lash', mouth: 'cat', blush: 1 });
     sea('s21', 1000, NIGHTSEA, { depth: 900, waves: 4, drift: 6 });
@@ -365,13 +366,23 @@
     front('f21', 1640, NIGHTSEA, { waves: 4 });
   }, { dipCol: '#141830' });
   // 22 the end: moon, bridge, the still sea
-  shot(171.5, (t, lt) => {
+  shot(AT('28') - .5, (t, lt) => {
     sky(NIGHT, -40, 900); starField('st22', 30, 60, 800, { r: 7, seed: 59 });
     moonChar('m22', 540, 380, 140, { t, eyes: 'happy', mouth: 'smile', blush: .5 });
     mirror('mi22', 900);
     moonBridge('br22', 540, 900, 1700, 620, 1);
     seaChar('k22', 540, 1900, 120, { t, eyes: 'closed', mouth: 'smile', calm: 1, blush: .5, night: 1 });
-  }, { dipCol: '#141830', push: .07, end: true });
+  }, { dipCol: '#141830', push: .05 });
+  // 23 the ending song: the sea and the moon, together at last (no words; "จบ")
+  shot(AT('28') + DIALOGUE[DIALOGUE.length - 1].max + .4, (t, lt) => {
+    sky(NIGHT, -40, 1060); starField('st23', 34, 60, 1000, { r: 7, seed: 61 });
+    [[180, 300, 30], [900, 420, 26], [300, 760, 22]].forEach(([x, y, s], i) => { glow(x, y, s * 3, '#FFE9A0', .3); giggleStar('gs23' + i, x, y, s, { t, seed: i * 2.1, giggle: .4, eyes: 'closed', mouth: 'smile' }); });
+    moonChar('m23', 540, 560, 170, { t, eyes: 'closed', mouth: 'smile', blush: .8, light: 1 });
+    mirror('mi23', 1060);
+    moonBridge('br23', 540, 1060, 1920, 640, 1);
+    reflection('r23', 540, 1330, 120, { t, broken: 0 });
+    seaChar('k23', 540, 1880, 150, { t, eyes: 'closed', mouth: 'smile', calm: 1, blush: .8, night: 1, emote: 'heart', emoteAge: lt });
+  }, { dipCol: '#141830', push: .06, panY: -80, end: true });
 
   // every shot: who's talking, a slow push-in, a short dip in from the scene colour, and a fade out at the very end
   shots(S.map(([t0, f, o], i) => [t0, (t, lt, d) => {
