@@ -1,5 +1,5 @@
 // Prao: Thai subtitles + the title card as one .ass file, burned in by tools/finish.mjs.
-//   node tools/subs.mjs [out/audio/prao.ass]
+//   node tools/subs.mjs [out/audio/prao.ass] [--vertical]   (--vertical: for the 1080×1920 cut, above the Reels/Shorts captions)
 // Timing comes from src/scenes/prao_dialogue.js, or from out/audio/timing.json (real clip lengths) once tools/mix.mjs has run.
 import { createRequire } from 'node:module';
 import { writeFileSync, existsSync, readFileSync, mkdirSync } from 'node:fs';
@@ -7,7 +7,8 @@ import { dirname } from 'node:path';
 const require = createRequire(import.meta.url);
 const { DIALOGUE } = require('../src/scenes/prao_dialogue.js');
 const TITLE = 'พราว', SUB = 'แสงเล็กๆ ของหิ่งห้อยน้อย';
-const out = process.argv[2] || 'out/audio/prao.ass';
+const VERT = process.argv.includes('--vertical');
+const out = process.argv.slice(2).find(a => !a.startsWith('--')) || (VERT ? 'out/prao_v/prao_v.ass' : 'out/audio/prao.ass');
 const real = existsSync('out/audio/timing.json') ? JSON.parse(readFileSync('out/audio/timing.json', 'utf8')) : {};
 const ts = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = (s % 60).toFixed(2).padStart(5, '0'); return `${h}:${String(m).padStart(2, '0')}:${x}`; };
 // colours are &HBBGGRR
@@ -44,6 +45,12 @@ DIALOGUE.forEach((d, i) => {
   ass += `Dialogue: 0,${ts(a)},${ts(b)},${STYLE[d.who]},,0,0,0,,{\\fad(180,220)}${txt}\n`;
 });
 ass += `Dialogue: 2,${ts(179.05)},${ts(180)},End,,0,0,0,,{\\fad(250,0)}จบ\n`;
+if (VERT) {
+  ass = ass.replace('PlayResX: 1920', 'PlayResX: 1080').replace('PlayResY: 1080', 'PlayResY: 1920')
+    .replace(/(Style: (?:Narr|Prao|Snail|Leader|Friend),Itim,)(\d+)(,.*?),180,180,64,1/g, (_, a, n, b) => `${a}${+n + 6}${b},90,90,420,1`)
+    .replace(/(Style: Title,Mali,)190(,.*?),100,100,150,1/, '$1200$2,60,60,260,1')
+    .replace(/(Style: TitleSub,Itim,)66(,.*?),100,100,390,1/, '$170$2,60,60,520,1');
+}
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, ass);
 console.log(out, DIALOGUE.length, 'lines');

@@ -181,7 +181,7 @@
   }
 
   // ---------- world V: the valley at dusk (shots 1–2). dusk 0..1 = how far the sun has set ----------
-  const FERN_V = [1400, 870];
+  const FERN_V = [1400, 870], VALLEY_BOTTOM = 1290;
   function valley(t, dusk) {
     const sky = (c1, c2) => mixCol(c1, c2, dusk);
     boilSeed('vsky'); bgP(rectPts(-600, -1500, 3200, 2700), sky('#93A3CF', NIGHT));
@@ -302,6 +302,21 @@
   }
 
   // ---------- shots ----------
+  // Vertical (9:16) framing: the same world and blocking, but the camera follows the characters. camV takes the 16:9
+  // camera, the subject points to keep in frame and k (0 = the 16:9 camera's centre, 1 = the subjects). In 16:9 it is
+  // exactly camBegin(cx, cy, z).
+  const VERT = H > W;
+  function camV(cx, cy, z, pts, k = 1, o = {}) {
+    if (!VERT) return camBegin(cx, cy, z);
+    const zk = o.zk ?? 1.5, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const span = Math.max(...xs) - Math.min(...xs), spanY = Math.max(...ys) - Math.min(...ys);
+    let sz = Math.min(z * zk, W * .8 / (span + 300), H * .5 / (spanY + 1)); sz = Math.max(sz, o.zmin ?? .5);
+    const sx = (Math.max(...xs) + Math.min(...xs)) / 2, sy = (Math.max(...ys) + Math.min(...ys)) / 2 + (o.up ?? .03) * H / sz;
+    const zz = lerp(z * (o.zk0 ?? 1.1), sz, k);
+    let yy = lerp(cy, sy, k);
+    if (o.maxY != null) yy = Math.min(yy, o.maxY - H / 2 / zz);
+    camBegin(lerp(cx, sx, k), yy, zz);
+  }
   const leaderCol = { head: '#F2C46A', body: '#3F6F86' };
   const swarm = (t, n, at) => { for (let i = 0; i < n; i++) { const p = at(i); if (p) speck('sw' + i, p[0], p[1], p[2], p[3] ?? 1); } };
 
@@ -309,7 +324,9 @@
   // 2 (5–10): the sun goes; the leader waves the others up and leads the swarm spiralling into the sky
   function shotValley(t, lt) {
     const dusk = ease(seg(t, 4.6, 7.4));
-    camBegin(kf(t, [[0, 960], [3.6, 1380], [6.2, 1380], [9.6, 1330]]), kf(t, [[0, 520], [3.6, 760], [6.2, 760], [9.6, -60]]), kf(t, [[0, 1], [3.6, 1.7], [6.2, 1.7], [9.6, 1.1]]));
+    const upV = ease(seg(t, 6.2, 9.4)), ldr = [FERN_V[0] - 30 + Math.sin(upV * 6) * 80 * upV, lerp(FERN_V[1] - 40, -40, upV)];
+    camV(kf(t, [[0, 960], [3.6, 1380], [6.2, 1380], [9.6, 1330]]), kf(t, [[0, 520], [3.6, 760], [6.2, 760], [9.6, -60]]), kf(t, [[0, 1], [3.6, 1.7], [6.2, 1.7], [9.6, 1.1]]),
+      [ldr], lerp(.55, 1, ease(seg(t, 0, 3.6))), { zk: 1.25, maxY: VALLEY_BOTTOM });
     valley(t, dusk);
     // the swarm under the fern: lights come on one by one after the leader, then rise in a spiral (from 6.4 s)
     swarm(t, 18, i => {
@@ -339,7 +356,7 @@
 
   // 3 (10–15): from the swarm in the sky down to Prao, alone and dark on his frond; he shrinks from their light, looks at the moon
   function shotAlone(t, lt) {
-    camBegin(kf(lt, [[0, 1330], [2.2, 1420], [5, 1450]]), kf(lt, [[0, -60], [2.2, 520], [5, 470]]), kf(lt, [[0, 1.1], [2.2, 1.3], [5, 1.15]]));
+    camV(kf(lt, [[0, 1330], [2.2, 1420], [5, 1450]]), kf(lt, [[0, -60], [2.2, 520], [5, 470]]), kf(lt, [[0, 1.1], [2.2, 1.3], [5, 1.15]]), [PRAO_SEAT], ease(seg(lt, .8, 2.8)));
     forestBack(t);
     swarm(t, 18, i => {   // the friends dance in the treetops (the same dance as the end of shot 2, for the match)
       const x = 1330 + Math.cos(i * 2.4 + t * 1.3) * (90 + 120 * hash(i + 5)), y = -60 + Math.sin(i * 1.7 + t * 1.6) * (50 + 60 * hash(i + 6));
@@ -358,7 +375,7 @@
 
   // 4 (15–20): a weak flicker of light, held up against the moon; it goes out, and he pulls his leaf over himself
   function shotHide(t, lt, dur) {
-    camBegin(1450, 470, 1.15);
+    camV(1450, 470, 1.15, [PRAO_SEAT], 1, { up: .02 });
     forestBack(t);
     fernClump(t);
     const L = lt < 1.2 ? .25 * seg(lt, .2, 1) * (.8 + .2 * Math.sin(lt * 30)) : lt < 3.2 ? .25 : .25 * (1 - seg(lt, 3.2, 3.6));
@@ -412,8 +429,10 @@
   function shotNight(t, lt, dur) {
     const cl = ease(seg(t, T5 + .8, T5 + 3)), fog = seg(t, T5 + 1.5, T5 + 4), dark = .25 * cl;
     const cam = nightCam(t);
-    camBegin(...cam);
     const P = praoPos(t), L = praoLight(t), sp = snailPos(t);
+    // vertical: follow Prao; bring the snail into frame as the 16:9 camera finds it, drop it for the close-up of the breath
+    const wS = t < T9 ? ease(seg(t, T6 + 1.4, T6 + 3.2)) : t < T10 ? 1 - ease(seg(t, T9, T9 + 1.2)) : ease(seg(t, T10, T10 + 1));
+    camV(...cam, [[P.x, P.y], [lerp(P.x, sp.x, wS), lerp(P.y, sp.y - 40, wS)]], 1, { zk: t > T9 && t < T10 + 1 ? 1.2 : 1.5 });
     const lightAt = L > .05 ? [P.x - 70, GY - 20, (t < T10 + 2.2 && t > T10 ? 180 : 330) * L] : null;
     forestBack(t, { cloud: cl, dark, light: lightAt, home: t > T12 ? .25 + .25 * seg(t, T12, T12 + 1) : .25 });
     fernClump(t, { dark });
@@ -481,7 +500,8 @@
   // the warm light there blinks back. The camera draws back to the moon and his small light; iris on his light.
   function shotHome(t, lt, dur) {
     const k = ease(seg(lt, .6, 4));
-    camBegin(lerp(1450, 1650, k), lerp(470, 420, k), lerp(1.15, .82, k));
+    const wH = ease(seg(lt, 1.2, 3.2));   // vertical: from Prao to Prao + the snail's home as he waves to it
+    camV(lerp(1450, 1650, k), lerp(470, 420, k), lerp(1.15, .82, k), [PRAO_SEAT, [lerp(PRAO_SEAT[0], SNAIL_HOME[0], wH), lerp(PRAO_SEAT[1], SNAIL_HOME[1] - 60, wH)]], 1, { zmin: .45 });
     const blink = Math.exp(-Math.max(0, lt - 2.9) * 4) * (lt > 2.9 ? 1 : 0);
     forestBack(t, { home: .6 + .6 * blink, allLit: false, light: [PRAO_SEAT[0] - 70, GY - 20, 260] });
     fernClump(t);
