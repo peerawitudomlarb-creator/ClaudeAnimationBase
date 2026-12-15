@@ -77,13 +77,13 @@
   const shot = (t0, f, o = {}) => S.push([t0, f, o]);
 
   // 1 deep, wide space; one light brighter than all the rest wakes up (title)
-  shot(0, (t, lt, d) => { space('sp1', { dust: true }); const k = ease(clamp(lt / 5)); sunGlow(540, 1250, 900 * k + 100, .4 + .5 * k); sunChar('sun1', 540, 1250, 120 + 90 * k, { t, eyes: lt < 3 ? 'closed' : 'happy', mouth: 'smile', calm: 1 - k }); }, { push: .06 });
+  shot(0, (t, lt, d) => { space('sp1', { dust: true }); const k = ease(clamp(lt / 5)); sunGlow(540, 1020, 900 * k + 100, .4 + .5 * k); sunChar('sun1', 540, 1020, 120 + 90 * k, { t, eyes: lt < 3 ? 'closed' : 'happy', mouth: 'smile', calm: 1 - k }); }, { push: .06 });
   // 2 not far away: a little blue-green star, spinning
   shot(AT('02') - .5, (t, lt) => { space('sp2'); sunGlow(40, 1620, 900, .8); sunChar('sun2', 40, 1620, 300, { t, eyes: 'happy', mouth: 'smile' }); earthChar('e2', 660, 760, 170, { t, eyes: 'big', mouth: 'smile', arms: 'wave', lookX: -1, lookY: 1 }); }, { push: .05 });
   // 3 close on Little Earth: seas, forests, little creatures everywhere
   shot(AT('03') - .5, (t, lt) => { space('sp3'); sunGlow(-200, 600, 900, .6); earthChar('e3', 540, 1000, 360, { t, eyes: 'happy', mouth: 'smile', arms: 'down', spin: t * .3 }); birds('b3', 230, 560, 22, t); birds('b3b', 700, 640, 16, t + 1, 2); }, { push: .05 });
   // 4 "your light makes the flowers bloom: thank you!"
-  shot(AT('04') - .5, (t, lt) => { space('sp4'); sunGlow(540, 150, 900, .8); sunChar('sun4', 540, 170, 230, { t, eyes: 'happy', mouth: 'smile' }); sparkles('k4', 200, 420, 680, 700, 18, t); earthChar('e4', 540, 1250, 230, { t, eyes: 'happy', mouth: 'open', arms: 'up', hop: 1, blush: .9 }); }, { push: .04 });
+  shot(AT('04') - .5, (t, lt) => { space('sp4'); sunGlow(540, 150, 900, .8); sunChar('sun4', 540, 170, 230, { t, eyes: 'happy', mouth: 'smile' }); sparkles('k4', 200, 420, 680, 700, 18, t); earthChar('e4', 540, 1150, 220, { t, eyes: 'happy', mouth: 'open', arms: 'up', hop: 1, blush: .9 }); }, { push: .04 });
   // 5 the sun laughs: "my pleasure"
   shot(AT('05') - .5, (t, lt) => { space('sp5'); sunGlow(540, 900, 1100, .8); sunChar('sun5', 540, 900, 280, { t, eyes: 'happy', mouth: 'laugh', laugh: 1 }); }, { push: .06 });
   // 6 every time she turns, half of her goes dark and cold
@@ -91,30 +91,30 @@
   // 7 "where did you go... why leave me in the dark?"
   shot(AT('07') - .5, (t, lt) => { space('sp7', { stops: ['#0B0E24', '#141A40', '#1C2252'] }); earthChar('e7', 540, 1000, 320, { t, eyes: 'sad', mouth: 'wobble', arms: 'hug', night: .5, shiver: true, blush: .3 }); veil('#3A5A9A', 25, 'c7'); }, { cy: 1000, zoom: 1.05, push: .05 });
   // 8 one night, a rascal comet streaks past
-  shot(AT('08') - .5, (t, lt, d) => { space('sp8'); earthChar('e8', 260, 1500, 120, { t, eyes: 'big', mouth: 'o', arms: 'down', night: .5, lookX: 1, lookY: -1 }); const k = clamp(lt / d); comet('c8', lerp(1200, 520, ease(k)), lerp(150, 800, ease(k)), 110, { t, eyes: 'big', mouth: 'grin', dir: -Math.PI * .25 }); }, { push: .03 });
+  shot(AT('08') - .5, (t, lt, d) => { space('sp8'); earthChar('e8', 260, 1250, 120, { t, eyes: 'big', mouth: 'o', arms: 'down', night: .5, lookX: 1, lookY: -1 }); const k = clamp(lt / d); comet('c8', lerp(1200, 520, ease(k)), lerp(150, 800, ease(k)), 110, { t, eyes: 'big', mouth: 'grin', dir: -Math.PI * .25 }); }, { push: .03 });
   // 9 "if the sun really loved you, why doesn't he come closer? watch me!"
-  shot(AT('09') - .5, (t, lt) => { space('sp9'); earthChar('e9', 830, 1450, 150, { t, eyes: 'sad', mouth: 'flat', arms: 'hug', night: .5, lookX: -1, lookY: -1 }); comet('c9', 470, 820, 170, { t, eyes: 'wink', mouth: 'smirk', dir: Math.PI * .1 }); }, { push: .05 });
+  shot(AT('09') - .5, (t, lt) => { space('sp9'); earthChar('e9', 830, 1200, 150, { t, eyes: 'sad', mouth: 'flat', arms: 'hug', night: .5, lookX: -1, lookY: -1 }); comet('c9', 470, 820, 170, { t, eyes: 'wink', mouth: 'smirk', dir: Math.PI * .1 }); }, { push: .05 });
   // 10 he dives at the sun: the closer he gets, the more his icy tail melts
-  shot(AT('10') - .5, (t, lt, d) => { space('sp10'); sunGlow(540, 220, 1200, .9); sunChar('sun10', 540, 230, 280, { t, eyes: 'soft', mouth: 'o' }); const k = ease(clamp(lt / d)); comet('c10', lerp(760, 560, k), lerp(1550, 760, k), 120, { t, eyes: 'big', mouth: 'grin', dir: Math.PI * .6, tail: 1 - .8 * k, steam: k }); }, { push: .03 });
+  shot(AT('10') - .5, (t, lt, d) => { space('sp10'); sunGlow(540, 220, 1200, .9); sunChar('sun10', 540, 230, 280, { t, eyes: 'soft', mouth: 'o' }); const k = ease(clamp(lt / d)); comet('c10', lerp(760, 560, k), lerp(1300, 760, k), 120, { t, eyes: 'big', mouth: 'grin', dir: Math.PI * .6, tail: 1 - .8 * k, steam: k }); }, { push: .03 });
   // 11 "ow ow, hot hot hot! my tail's all gone! I'm off!"
-  shot(AT('11') - .5, (t, lt, d) => { space('sp11'); sunGlow(200, -100, 1200, .9); const k = clamp(lt / d); comet('c11', lerp(520, 980, ease(k)), lerp(800, 1250, ease(k)), 170, { t, eyes: 'squeeze', mouth: 'wail', dir: -Math.PI * .8, tail: .2, steam: 1 }); }, { push: .04 });
+  shot(AT('11') - .5, (t, lt, d) => { space('sp11'); sunGlow(200, -100, 1200, .9); const k = clamp(lt / d); comet('c11', lerp(520, 980, ease(k)), lerp(800, 1150, ease(k)), 170, { t, eyes: 'squeeze', mouth: 'wail', dir: -Math.PI * .8, tail: .2, steam: 1 }); }, { push: .04 });
   // 12 "I want to be closer to you... why are you so far away?"
-  shot(AT('12') - .5, (t, lt) => { space('sp12'); sunGlow(150, 250, 700, .6); sunChar('sun12', 150, 250, 90, { t, eyes: 'soft', mouth: 'flat' }); earthChar('e12', 620, 1250, 250, { t, eyes: 'teary', mouth: 'frown', arms: 'reach', lookX: -1, lookY: -1, blush: .4 }); }, { push: .05 });
+  shot(AT('12') - .5, (t, lt) => { space('sp12'); sunGlow(150, 250, 700, .6); sunChar('sun12', 150, 250, 90, { t, eyes: 'soft', mouth: 'flat' }); earthChar('e12', 620, 1120, 240, { t, eyes: 'teary', mouth: 'frown', arms: 'reach', lookX: -1, lookY: -1, blush: .4 }); }, { push: .05 });
   // 13 the sun is still for a moment
   shot(AT('13') - .5, (t, lt) => { space('sp13'); sunGlow(540, 960, 900, .55); sunChar('sun13', 540, 960, 300, { t, eyes: 'closed', mouth: 'flat', calm: 1, blush: .3 }); }, { push: .05 });
   // 14 "closer: your seas would boil. further: you'd freeze to ice"
   shot(AT('14') - .5, (t, lt, d) => {
     space('sp14'); sunGlow(540, 170, 900, .8); sunChar('sun14', 540, 190, 150, { t, eyes: 'soft', mouth: 'o' });
     const k = lt / d;
-    boilSeed('hot14'); glow(540, 620, 260, '#FF8A3A', .5);
-    earthChar('d14a', 540, 620, 120, { t, eyes: 'squeeze', mouth: 'wail', arms: 'up', blush: 1 });
-    for (let i = 0; i < 4; i++) soft(ellPts(470 + i * 45, 470 - 30 * Math.sin(t * 3 + i), 30, 22, 10), '#E9EEF2', 130);
-    earthChar('d14b', 540, 1040, 120, { t, eyes: 'big', mouth: 'smile', arms: 'down' }); veil('#1A2050', 0, 'n');
-    earthChar('d14c', 540, 1540, 120, { t, eyes: 'squeeze', mouth: 'wobble', arms: 'hug', shiver: true });
-    boilSeed('ice14'); paint(ellPts(540, 1540, 124, 124, 24), { fill: '#E4F2FB', fillOp: 120 * clamp(k * 2 - .6), bleed: .05, ink: null });
+    boilSeed('hot14'); glow(540, 560, 260, '#FF8A3A', .5);
+    earthChar('d14a', 540, 560, 120, { t, eyes: 'squeeze', mouth: 'wail', arms: 'up', blush: 1 });
+    for (let i = 0; i < 4; i++) soft(ellPts(470 + i * 45, 410 - 30 * Math.sin(t * 3 + i), 30, 22, 10), '#E9EEF2', 130);
+    earthChar('d14b', 540, 900, 120, { t, eyes: 'big', mouth: 'smile', arms: 'down' }); veil('#1A2050', 0, 'n');
+    earthChar('d14c', 540, 1240, 120, { t, eyes: 'squeeze', mouth: 'wobble', arms: 'hug', shiver: true });
+    boilSeed('ice14'); paint(ellPts(540, 1240, 124, 124, 24), { fill: '#E4F2FB', fillOp: 120 * clamp(k * 2 - .6), bleed: .05, ink: null });
   }, { push: .02 });
   // 15 "so I stay right here: just the right distance, so you're warm"
-  shot(AT('15') - .5, (t, lt) => { space('sp15'); sunGlow(80, 420, 1000, .8); sunChar('sun15', 80, 420, 260, { t, eyes: 'soft', mouth: 'smile', calm: .3 }); boilSeed('warm15'); glow(640, 1220, 420, '#FFD99A', .45); earthChar('e15', 640, 1220, 250, { t, eyes: 'big', mouth: 'o', arms: 'down', lookX: -1, lookY: -1 }); }, { push: .05 });
+  shot(AT('15') - .5, (t, lt) => { space('sp15'); sunGlow(80, 420, 1000, .8); sunChar('sun15', 80, 420, 260, { t, eyes: 'soft', mouth: 'smile', calm: .3 }); boilSeed('warm15'); glow(640, 1120, 420, '#FFD99A', .45); earthChar('e15', 640, 1120, 240, { t, eyes: 'big', mouth: 'o', arms: 'down', lookX: -1, lookY: -1 }); }, { push: .05 });
   // 16 "and at night... why do you leave me?"
   shot(AT('16') - .5, (t, lt) => { space('sp16', { stops: ['#0B0E24', '#141A40', '#1C2252'] }); earthChar('e16', 540, 1000, 300, { t, eyes: 'sad', mouth: 'flat', arms: 'hug', night: .5, blush: .3 }); }, { push: .05 });
   // 17 "I never go anywhere. Night is when you turn your back to rest; on your other side, I'm still shining"
@@ -126,17 +126,17 @@
   // 18 she turns slowly: on one side children sleep, on the other they play in the sun
   shot(AT('18') - .5, (t, lt) => {
     space('sp18'); sunGlow(-300, 900, 1000, .8);
-    earthChar('e18', 540, 1150, 400, { t, eyes: 'closed', mouth: 'smile', arms: 'down', night: .5, spin: t * .35, blush: .5 });
-    kid('k18', 330, 770, 46, { run: t * 1.4, shirt: '#E2B347' }); kid('k18b', 230, 830, 40, { run: t * 1.4 + .3, girl: true, shirt: '#E27A8E', flip: true });
+    earthChar('e18', 540, 1080, 360, { t, eyes: 'closed', mouth: 'smile', arms: 'down', night: .5, spin: t * .35, blush: .5 });
+    kid('k18', 340, 760, 46, { run: t * 1.4, shirt: '#E2B347' }); kid('k18b', 250, 815, 40, { run: t * 1.4 + .3, girl: true, shirt: '#E27A8E', flip: true });
     zzz('z18', 760, 760, 46, t); zzz('z18b', 850, 880, 34, t + .8);
-  }, { cy: 1050, push: .04 });
+  }, { push: .04 });
   // 19 and at night, the moon catches the sun's light and lights her way
   shot(AT('19') - .5, (t, lt) => {
     space('sp19', { stops: ['#0B0E24', '#141A40', '#1C2252'] }); sunGlow(-200, -100, 800, .6);
     for (let i = 0; i < 4; i++) { boilSeed('mb' + i); beam([[60 + i * 40, 60], [740 - i * 10, 560 + i * 12]], 5, '#F6E2A0', 120); }
     littleMoon('m19', 800, 640, 95, { t });
-    for (let i = 0; i < 4; i++) { boilSeed('mb2' + i); beam([[760 - i * 25, 740], [560 - i * 40, 1060]], 5, '#F2E6BC', 120); }
-    earthChar('e19', 420, 1300, 260, { t, eyes: 'happy', mouth: 'smile', arms: 'down', night: .6, lookX: 1, lookY: -1 });
+    for (let i = 0; i < 4; i++) { boilSeed('mb2' + i); beam([[760 - i * 25, 740], [560 - i * 40, 970]], 5, '#F2E6BC', 120); }
+    earthChar('e19', 420, 1200, 250, { t, eyes: 'happy', mouth: 'smile', arms: 'down', night: .6, lookX: 1, lookY: -1 });
   }, { push: .05 });
   // 20 "so... you've been right here all along"
   shot(AT('20') - .5, (t, lt) => { space('sp20'); sunGlow(-100, 500, 1000, .7); earthChar('e20', 560, 1000, 330, { t, eyes: 'happy', mouth: 'smile', arms: 'hug', tear: true, blush: 1, lookX: -1 }); }, { push: .06 });
@@ -144,25 +144,25 @@
   shot(AT('21') - .5, (t, lt) => { space('sp21'); sunGlow(540, 960, 1100, .8); sunChar('sun21', 540, 960, 300, { t, eyes: 'soft', mouth: 'smile', calm: .3, blush: 1 }); }, { push: .07 });
   // 22 from that day on she dances round the sun: one full turn is one year
   shot(AT('22') - .5, (t, lt) => {
-    space('sp22', { dust: true }); sunGlow(540, 960, 900, .8); orbit('o22', 540, 960, 400, 640); sunChar('sun22', 540, 960, 160, { t, eyes: 'happy', mouth: 'smile' });
-    const a = .6 + lt * .18, ex = 540 + Math.cos(a) * 400, ey = 960 + Math.sin(a) * 640;
+    space('sp22', { dust: true }); sunGlow(540, 900, 900, .8); orbit('o22', 540, 900, 400, 460); sunChar('sun22', 540, 900, 160, { t, eyes: 'happy', mouth: 'smile' });
+    const a = .6 + lt * .18, ex = 540 + Math.cos(a) * 400, ey = 900 + Math.sin(a) * 460;
     earthChar('e22', ex, ey, 100, { t, eyes: 'happy', mouth: 'open', arms: 'wave', hop: .6, spin: t * .6 });
     littleMoon('m22', ex + Math.cos(t * 1.3) * 160, ey + Math.sin(t * 1.3) * 90, 30, { t });
   }, { push: .03 });
   // 23 "sometimes, loving someone means staying at just the right distance"
   shot(AT('23') - .5, (t, lt) => {
-    space('sp23', { dust: true }); sunGlow(540, 960, 900, .8); orbit('o23', 540, 960, 400, 640); sunChar('sun23', 540, 960, 160, { t, eyes: 'soft', mouth: 'smile', blush: 1 });
-    const a = 2.4 + lt * .14, ex = 540 + Math.cos(a) * 400, ey = 960 + Math.sin(a) * 640;
+    space('sp23', { dust: true }); sunGlow(540, 900, 900, .8); orbit('o23', 540, 900, 400, 460); sunChar('sun23', 540, 900, 160, { t, eyes: 'soft', mouth: 'smile', blush: 1 });
+    const a = 2.4 + lt * .14, ex = 540 + Math.cos(a) * 400, ey = 900 + Math.sin(a) * 460;
     earthChar('e23', ex, ey, 100, { t, eyes: 'happy', mouth: 'smile', arms: 'hug', blush: 1 });
     littleMoon('m23', ex + Math.cos(t * 1.3) * 160, ey + Math.sin(t * 1.3) * 90, 30, { t });
-  }, { cx: 540, cy: 960, zoom: .9, push: -.08 });
+  }, { cx: 540, cy: 900, zoom: .9, push: -.08 });
   // 24 the ending song: the whole little family of the sky, the comet waving as it passes (tail grown back)
   shot(AT('23') + DIALOGUE[DIALOGUE.length - 1].max + 1.5, (t, lt, d) => {
-    space('sp24', { dust: true }); sunGlow(540, 900, 900, .8); orbit('o24', 540, 900, 380, 560); sunChar('sun24', 540, 900, 170, { t, eyes: 'happy', mouth: 'smile', laugh: .3 });
-    const a = 4.2 + lt * .12, ex = 540 + Math.cos(a) * 380, ey = 900 + Math.sin(a) * 560;
+    space('sp24', { dust: true }); sunGlow(540, 860, 900, .8); orbit('o24', 540, 860, 380, 440); sunChar('sun24', 540, 860, 170, { t, eyes: 'happy', mouth: 'smile', laugh: .3 });
+    const a = 4.2 + lt * .12, ex = 540 + Math.cos(a) * 380, ey = 860 + Math.sin(a) * 440;
     earthChar('e24', ex, ey, 105, { t, eyes: 'happy', mouth: 'open', arms: 'wave', hop: .5, spin: t * .5 });
     littleMoon('m24', ex + Math.cos(t * 1.3) * 160, ey + Math.sin(t * 1.3) * 90, 30, { t });
-    const k = clamp(lt / d); comet('c24', lerp(-200, 1300, k), lerp(1650, 1350, k), 70, { t, eyes: 'happy', mouth: 'smile', dir: Math.PI * 1.05 });
+    const k = clamp(lt / d); comet('c24', lerp(-200, 1300, k), lerp(1300, 1180, k), 70, { t, eyes: 'happy', mouth: 'smile', dir: Math.PI * 1.05 });
   }, { push: .04, end: true });
 
   // every shot: who's talking, the camera (a framing per shot + a slow push-in), a short dip in, a fade out at the very end

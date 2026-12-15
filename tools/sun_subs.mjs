@@ -48,13 +48,13 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Narr,Itim,${fz},&H00F4F1EA,&H000000FF,&H00402018,&H64000000,0,0,0,0,100,100,0,0,1,3.6,1.6,2,80,80,420,1
-Style: Sun,Itim,${fz + 2},&H0070D4FA,&H000000FF,&H00402018,&H64000000,0,0,0,0,100,100,0,0,1,3.8,1.6,2,80,80,420,1
-Style: Earth,Itim,${fz + 2},&H00F0D29A,&H000000FF,&H00402018,&H64000000,0,0,0,0,100,100,0,0,1,3.8,1.6,2,80,80,420,1
-Style: Comet,Itim,${fz + 2},&H00F7EAC8,&H000000FF,&H00603820,&H64000000,0,0,0,0,100,100,0,0,1,3.8,1.6,2,80,80,420,1
+Style: Narr,Itim,${fz},&H00F4F1EA,&H000000FF,&H00402018,&H64000000,0,0,0,0,100,100,0,0,1,3.6,1.6,2,80,80,250,1
+Style: Sun,Itim,${fz + 2},&H0070D4FA,&H000000FF,&H00402018,&H64000000,0,0,0,0,100,100,0,0,1,3.8,1.6,2,80,80,250,1
+Style: Earth,Itim,${fz + 2},&H00F0D29A,&H000000FF,&H00402018,&H64000000,0,0,0,0,100,100,0,0,1,3.8,1.6,2,80,80,250,1
+Style: Comet,Itim,${fz + 2},&H00F7EAC8,&H000000FF,&H00603820,&H64000000,0,0,0,0,100,100,0,0,1,3.8,1.6,2,80,80,250,1
 Style: Title,Mali,${lang === 'en' ? 104 : 132},&H0070D4FA,&H000000FF,&H00402018,&H50000000,1,0,0,0,100,100,3,0,1,7,3,8,60,60,180,1
 Style: TitleSub,Mali,${lang === 'en' ? 104 : 132},&H00F0D29A,&H000000FF,&H00402018,&H50000000,1,0,0,0,100,100,3,0,1,7,3,8,60,60,${lang === 'en' ? 310 : 350},1
-Style: End,Mali,110,&H0070D4FA,&H000000FF,&H00402018,&H50000000,1,0,0,0,100,100,4,0,1,6,2,5,60,60,100,1
+Style: End,Mali,110,&H0070D4FA,&H000000FF,&H00402018,&H50000000,1,0,0,0,100,100,4,0,1,6,2,8,60,60,240,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
