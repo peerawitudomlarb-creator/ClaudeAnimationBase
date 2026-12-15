@@ -1,2 +1,2 @@
 // Written by tools/sun_mix.mjs from the real voice clips: [who, start, end] per spoken line. null = use the script slots.
-const TALK_SPANS = null;
+const TALK_SPANS = [["earth",23.93,28.71],["sun",30.01,32.77],["earth",40.38,43.95],["comet",52.9,59.58],["comet",70.63,74.6],["earth",76.4,81.3],["sun",87.87,95.12],["sun",96.42,100.96],["earth",102.67,105.67],["sun",106.96,114.56],["earth",132.24,135.53],["sun",136.82,137.81]];
